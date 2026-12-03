@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hatbazar – কোর্স ও সব ধরনের পণ্য</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#14281d;--mute:#5d6b62;--line:#dfe4dc;--brand:#0b6b4f;--brand-ink:#fff;--sun:#f2b01e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a14;--card:#17251d;--ink:#eaf1ea;--mute:#9db0a3;--line:#29392f;--brand:#3fc596;--brand-ink:#06150e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a14;--card:#17251d;--ink:#eaf1ea;--mute:#9db0a3;--line:#29392f;--brand:#3fc596;--brand-ink:#06150e;color-scheme:dark}
+*{box-sizing:inherit}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;line-height:1.5}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;gap:12px;align-items:center;max-width:1100px;margin:auto;padding:10px 16px}
+.logo{font-weight:700;font-size:1.35rem;color:var(--brand)}
+.search{flex:1;min-width:0;padding:10px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit}
+.cartbtn{background:var(--brand);color:var(--brand-ink);border:0;border-radius:999px;padding:9px 16px;font-weight:600}
+main{max-width:1100px;margin:auto;padding:16px}
+.hero{background:var(--brand);color:var(--brand-ink);border-radius:18px;padding:28px 24px;margin-bottom:18px}
+.hero h1{margin:0 0 6px;font-size:clamp(1.5rem,4vw,2.3rem);line-height:1.2}
+.hero p{margin:0;opacity:.9;max-width:52ch}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:14px}
+.tab{white-space:nowrap;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 16px;border-radius:999px}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{aspect-ratio:16/10;display:grid;place-items:center;font-size:2.6rem;position:relative}
+.course .thumb::after{content:"▶";position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.65);color:#fff;font-size:.9rem;display:grid;place-items:center}
+.info{padding:12px;display:flex;flex-direction:column;gap:4px;flex:1}
+.info h3{margin:0;font-size:1rem;line-height:1.3}
+.meta{color:var(--mute);font-size:.85rem}
+.row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+.price{font-weight:700}
+.add{background:var(--brand);color:var(--brand-ink);border:0;border-radius:8px;padding:7px 12px;font-weight:600}
+.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.empty{grid-column:1/-1;padding:30px;text-align:center;color:var(--mute)}
+dialog{border:0;border-radius:16px;padding:0;background:var(--card);color:var(--ink);width:min(760px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+.player{background:#0c0f0d;aspect-ratio:16/8;display:grid;place-items:center;position:relative;color:#fff}
+.player .big{font-size:3.6rem;background:none;border:0;color:#fff}
+.prog{position:absolute;left:0;right:0;bottom:0;height:6px;background:#ffffff33}
+.prog i{display:block;height:100%;width:0;background:var(--sun)}
+.pad{padding:16px}
+.lessons{list-style:none;margin:10px 0 0;padding:0}
+.lessons li{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line)}
+.lessons button{background:none;border:0;color:inherit;text-align:left;padding:0}
+.x{position:absolute;top:8px;right:8px;z-index:2;border:0;border-radius:50%;width:34px;height:34px;background:rgba(0,0,0,.6);color:#fff}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(380px,100%);background:var(--card);border-left:1px solid var(--line);transform:translateX(100%);transition:transform .25s;z-index:10;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+aside.open{transform:none}
+.clist{flex:1;overflow:auto;padding:0 16px}
+.crow{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.qty button{width:28px;height:28px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px}
+.foot{padding:16px;border-top:1px solid var(--line)}
+.foot .add{width:100%;padding:12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20}
+.toast.show{opacity:1}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}.player iframe[hidden]{display:none}.player.yt .big,.player.yt .prog{display:none}
+.fm{display:grid;gap:10px}.fm input{padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<span class="logo">Hatbazar</span>
+<input class="search" id="q" type="search" placeholder="কোর্স বা পণ্য খুঁজুন" aria-label="খুঁজুন">
+<button class="add ghost" id="newC">+ কোর্স যোগ</button>
+<button class="cartbtn" id="openCart">কার্ট (<span id="cnt">0</span>)</button>
+</div></header>
+<main>
+<section class="hero"><h1>শিখুন ভিডিও কোর্সে, কিনুন প্রয়োজনের সবকিছু</h1><p>ভিডিও কোর্স, গ্রোসারি, পোশাক ও ইলেকট্রনিক্স – এক জায়গায়, ক্যাশ অন ডেলিভারি ও বিকাশে পেমেন্ট।</p></section>
+<div class="tabs" id="tabs" role="group" aria-label="ক্যাটাগরি"></div>
+<div class="grid" id="grid"></div>
+</main>
+
+<dialog id="dlg">
+<button class="x" id="close" aria-label="বন্ধ করুন">✕</button>
+<div class="player" id="pl"><iframe id="yt" hidden title="কোর্স ভিডিও" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen></iframe><button class="big" id="play" aria-label="চালান">▶</button><div class="prog"><i id="bar"></i></div></div>
+<div class="pad">
+<h2 id="ct" style="margin:0 0 2px"></h2><div class="meta" id="cm"></div>
+<ul class="lessons" id="ls"></ul>
+<div class="row"><span class="price" id="cp"></span><button class="add" id="cadd">কার্টে যোগ করুন</button></div>
+</div>
+</dialog>
+
+<dialog id="nd"><div class="pad fm"><strong>নতুন ভিডিও কোর্স</strong>
+<input id="nn" placeholder="কোর্সের নাম" aria-label="কোর্সের নাম">
+<input id="np" type="number" min="0" placeholder="দাম (৳)" aria-label="দাম">
+<input id="nu" placeholder="YouTube ভিডিও লিংক" aria-label="YouTube লিংক">
+<div class="row"><button class="add ghost" id="nclose">বাতিল</button><button class="add" id="nsave">কোর্স যোগ করুন</button></div></div></dialog>
+<aside id="cart" aria-label="কার্ট">
+<div class="pad" style="display:flex;justify-content:space-between;align-items:center"><strong>আপনার কার্ট</strong><button class="add ghost" id="closeCart">বন্ধ</button></div>
+<div class="clist" id="clist"></div>
+<div class="foot"><div class="row" style="padding:0 0 10px"><span>মোট</span><span class="price" id="tot">৳০</span></div><button class="add" id="pay">অর্ডার করুন</button></div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+const tk=n=>"৳"+bn(n.toLocaleString("en-IN"));
+const CATS=["সব","ভিডিও কোর্স","গ্রোসারি","পোশাক","ইলেকট্রনিক্স"];
+const P=[
+{id:1,c:1,n:"ফ্রিল্যান্সিং শুরু থেকে আয় পর্যন্ত",p:1999,e:"💻",bg:"#cfe8dc",m:"৪২টি ভিডিও · ১২ ঘণ্টা",l:["কোর্স পরিচিতি","প্রোফাইল তৈরি","প্রথম ক্লায়েন্ট","দাম নির্ধারণ"]},
+{id:2,c:1,n:"স্পোকেন ইংলিশ ৩০ দিনে",p:1499,e:"🗣️",bg:"#f7e3b0",m:"৩০টি ভিডিও · ৮ ঘণ্টা",l:["উচ্চারণের মূল নিয়ম","দৈনন্দিন কথোপকথন","ইন্টারভিউ ইংলিশ"]},
+{id:3,c:1,n:"ওয়েব ডেভেলপমেন্ট বেসিক",p:2499,e:"🌐",bg:"#d4dff5",m:"৬০টি ভিডিও · ২০ ঘণ্টা",l:["HTML পরিচিতি","CSS দিয়ে সাজানো","JavaScript শুরু"]},
+{id:4,c:1,n:"ফটোগ্রাফি ও এডিটিং",p:1299,e:"📷",bg:"#ecd5ea",m:"২৪টি ভিডিও · ৬ ঘণ্টা",l:["ক্যামেরা সেটিংস","আলো ও কম্পোজিশন","মোবাইলে এডিটিং"]},
+{id:5,c:2,n:"মিনিকেট চাল ৫ কেজি",p:420,e:"🍚",bg:"#f1ecd9",m:"প্যাকেট"},
+{id:6,c:2,n:"সরিষার তেল ১ লিটার",p:210,e:"🫒",bg:"#eef0c8",m:"বোতল"},
+{id:7,c:2,n:"দেশি ডিম (১ ডজন)",p:190,e:"🥚",bg:"#f6e6d4",m:"ডজন"},
+{id:8,c:3,n:"কটন পাঞ্জাবি",p:1450,e:"👘",bg:"#d9e8f2",m:"সাইজ: M, L, XL"},
+{id:9,c:3,n:"মেয়েদের থ্রি-পিস",p:1890,e:"👗",bg:"#f4d6dc",m:"সাইজ: ফ্রি"},
+{id:10,c:4,n:"ব্লুটুথ ইয়ারবাড",p:1150,e:"🎧",bg:"#dcdcec",m:"১ বছর ওয়ারেন্টি"},
+{id:11,c:4,n:"২০০০০ mAh পাওয়ার ব্যাংক",p:2350,e:"🔋",bg:"#d5ecd9",m:"৬ মাস ওয়ারেন্টি"},
+{id:12,c:4,n:"LED টেবিল ল্যাম্প",p:690,e:"💡",bg:"#f8efc2",m:"রিচার্জেবল"}
+];
+let cat=0,q="",cart={},cur=null,timer=null,pct=0;
+const $=id=>document.getElementById(id);
+function tabs(){$("tabs").innerHTML=CATS.map((t,i)=>`<button class="tab" aria-pressed="${i===cat}" data-i="${i}">${t}</button>`).join("")}
+function grid(){
+ const L=P.filter(x=>(cat===0||x.c===cat)&&x.n.includes(q));
+ $("grid").innerHTML=L.length?L.map(x=>`<article class="item ${x.c===1?"course":""}"><div class="thumb" style="background:${x.bg};color:#000">${x.e}</div><div class="info"><h3>${x.n}</h3><span class="meta">${x.m}</span><div class="row"><span class="price">${tk(x.p)}</span>${x.c===1?`<button class="add ghost" data-v="${x.id}">দেখুন</button>`:`<button class="add" data-a="${x.id}">যোগ করুন</button>`}</div></div></article>`).join(""):`<p class="empty">কিছু পাওয়া যায়নি। অন্য নামে খুঁজুন।</p>`}
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");setTimeout(()=>e.classList.remove("show"),1500)}
+function add(id){cart[id]=(cart[id]||0)+1;renderCart();toast("কার্টে যোগ হয়েছে")}
+function renderCart(){
+ const ids=Object.keys(cart);let t=0,c=0;
+ $("clist").innerHTML=ids.length?ids.map(i=>{const x=P.find(p=>p.id==i);t+=x.p*cart[i];c+=cart[i];return `<div class="crow"><div>${x.e} ${x.n}<div class="meta">${tk(x.p)}</div></div><div class="qty"><button data-d="${i}" aria-label="কমান">−</button> ${bn(cart[i])} <button data-u="${i}" aria-label="বাড়ান">+</button></div></div>`}).join(""):`<p class="empty">কার্ট খালি। পণ্য বা কোর্স যোগ করুন।</p>`;
+ $("tot").textContent=tk(t);$("cnt").textContent=bn(c)}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="▶"}
+function open(id){cur=P.find(p=>p.id===id);pct=0;stop();$("bar").style.width="0";
+ $("ct").textContent=cur.n;$("cm").textContent=cur.m;$("cp").textContent=tk(cur.p);
+ const f=$("yt");$("pl").classList.toggle("yt",!!cur.yt);f.hidden=!cur.yt;f.src=cur.yt?"https://www.youtube-nocookie.com/embed/"+cur.yt+"?rel=0":"about:blank";
+ $("ls").innerHTML=cur.l.map((l,i)=>`<li><button data-l="${i}">▶ ${l}</button><span class="meta">${i===0?"ফ্রি প্রিভিউ":"কিনলে খুলবে"}</span></li>`).join("");
+ $("dlg").showModal()}
+$("play").onclick=()=>{if(timer)return stop();$("play").textContent="❚❚";timer=setInterval(()=>{pct=Math.min(pct+1,100);$("bar").style.width=pct+"%";if(pct>=100)stop()},120)};
+$("close").onclick=()=>{stop();$("dlg").close()};
+$("dlg").addEventListener("close",()=>{stop();$("yt").src="about:blank"});
+$("cadd").onclick=()=>{add(cur.id);stop();$("dlg").close()};
+$("ls").onclick=e=>{if(e.target.dataset.l!==undefined){pct=0;$("play").click()}};
+$("tabs").onclick=e=>{if(e.target.dataset.i){cat=+e.target.dataset.i;tabs();grid()}};
+$("grid").onclick=e=>{const t=e.target;if(t.dataset.a)add(+t.dataset.a);if(t.dataset.v)open(+t.dataset.v)};
+$("q").oninput=e=>{q=e.target.value.trim();grid()};
+$("clist").onclick=e=>{const t=e.target,u=t.dataset.u,d=t.dataset.d;if(u)cart[u]++;if(d&&--cart[d]<=0)delete cart[d];renderCart()};
+$("openCart").onclick=()=>$("cart").classList.add("open");
+$("closeCart").onclick=()=>$("cart").classList.remove("open");
+$("pay").onclick=()=>{if(!Object.keys(cart).length)return toast("কার্ট খালি");cart={};renderCart();$("cart").classList.remove("open");toast("অর্ডার গ্রহণ করা হয়েছে (ডেমো)")};
+function ytId(u){const m=u.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:null}
+$("newC").onclick=()=>$("nd").showModal();
+$("nclose").onclick=()=>$("nd").close();
+$("nsave").onclick=()=>{const id=ytId($("nu").value),n=$("nn").value.trim(),p=+$("np").value;
+ if(!n||!p||!id)return toast("নাম, দাম ও সঠিক YouTube লিংক দিন");
+ P.unshift({id:Date.now(),c:1,n,p,e:"🎬",bg:"#cfe8dc",m:"YouTube ভিডিও কোর্স",l:["পুরো ভিডিও"],yt:id});
+ $("nd").close();["nn","np","nu"].forEach(i=>$(i).value="");cat=1;tabs();grid();toast("কোর্স যোগ হয়েছে")};
+tabs();grid();renderCart();
+</script>
+</body>
+</html>
